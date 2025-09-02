@@ -1,0 +1,187 @@
+"use client"
+
+import { useState } from "react"
+
+export default function PacarkuPage() {
+  const [showHearts, setShowHearts] = useState(false)
+  const [showPinkCard, setShowPinkCard] = useState(false)
+  const [showBirthdayMessage, setShowBirthdayMessage] = useState(false)
+
+  const handleStartClick = () => {
+    setShowHearts(true)
+    setTimeout(() => {
+      setShowPinkCard(true)
+    }, 1000)
+  }
+
+  const handleCardClick = () => {
+    setShowBirthdayMessage(true)
+  }
+
+  return (
+    <div className="min-h-screen relative overflow-hidden">
+      {/* Background Image */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: "url('/romantic-evening-sky-with-silhouette-trees-and-mou.png')",
+        }}
+      />
+
+      {/* Dark Overlay */}
+      <div className="absolute inset-0 bg-black/60" />
+
+      {/* Animated stars background */}
+      <div className="absolute inset-0">
+        {[...Array(50)].map((_, i) => (
+          <div
+            key={i}
+            className="absolute w-1 h-1 bg-white rounded-full animate-pulse"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+              animationDelay: `${Math.random() * 3}s`,
+              animationDuration: `${2 + Math.random() * 2}s`,
+            }}
+          />
+        ))}
+      </div>
+
+      {/* Main Content */}
+      <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 text-center">
+        {!showPinkCard ? (
+          <div className="space-y-8 animate-fade-in">
+            {/* Main Title */}
+            <h1
+              className="text-white text-4xl md:text-6xl font-light italic cursor-pointer hover:text-pink-200 transition-colors duration-300"
+              onClick={handleStartClick}
+            >
+              Sentuh untuk Mulai
+            </h1>
+
+            {/* Search Bar */}
+            <div className="bg-white/10 backdrop-blur-sm rounded-full px-6 py-4 max-w-md w-full mx-auto border border-white/20 hover:scale-105 transition-transform duration-300">
+              <div className="flex items-center space-x-3">
+                <div className="w-5 h-5 rounded-full bg-white/30" />
+                <span className="text-white/80 text-lg">teruntuk mas femi nya aku</span>
+              </div>
+            </div>
+          </div>
+        ) : !showBirthdayMessage ? (
+          <div className="transition-all duration-1000 opacity-100 translate-y-0 animate-fade-in">
+            <div
+              className="bg-gradient-to-br from-pink-400 to-pink-600 rounded-3xl p-8 shadow-2xl cursor-pointer hover:scale-105 transition-transform duration-300 animate-pulse-gentle max-w-md"
+              onClick={handleCardClick}
+            >
+              <div className="text-white text-center space-y-4">
+                <div className="text-6xl">🎂</div>
+                <h2 className="text-2xl font-light">Special Surprise</h2>
+                <p className="text-pink-100">Klik untuk membuka kejutan</p>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div className="transition-all duration-1000 opacity-100 translate-y-0 animate-fade-in">
+            <div className="bg-gradient-to-br from-pink-200/95 to-pink-300/95 backdrop-blur-lg rounded-3xl p-8 border border-pink-300/50 max-w-4xl">
+              <div className="text-gray-800 space-y-6">
+                <div className="text-center">
+                  <div className="text-5xl mb-4">🥳 🎉🎉</div>
+                  <h2 className="text-3xl font-semibold mb-6 text-pink-800">Happy Birthday sayangkuuu</h2>
+                </div>
+                <div className="text-lg leading-relaxed space-y-4 text-gray-700">
+                  <p>
+                    Semoga selalu diberi kesehatan sama yang mahakuasa, panjang umur, bahagia selalu, dan segala doa
+                    serta keinginan kamu bisa terwujud, jangan lupa untuk selalu bersyukur yaa mass, semoga apapun yang
+                    kamu lakuin hari ini dan hari² berikutnya selalu diberi kelancaran dan keselamatan, dimudahkan juga
+                    dalam segala urusan. Amiiiinnnn
+                  </p>
+                  <p>
+                    Sekarang kamu makin dewasa yang dimana kamu pasti tau mana yang terbaik dan ga baik buat diri kamu.
+                    Apapun masalah yang datang nanti semoga kamu bisa nyelesainnya dengan bijak. Aku disini selalu
+                    dukung dan support kamu, maaf kalau aku ga bisa ada disamping kamu.
+                  </p>
+                  <p>
+                    Walau terhalang jarak aku selalu berdoa supaya kamu selalu dalam lindungan Allah. Semoga tahun depan
+                    kita bisa ngerayain hari spesial ini bareng² yaaa
+                  </p>
+                </div>
+                <div className="text-center text-4xl">💖✨💖</div>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Floating Hearts Animation */}
+      {showHearts && (
+        <div className="absolute inset-0 pointer-events-none">
+          {[...Array(15)].map((_, i) => (
+            <div
+              key={i}
+              className="absolute text-pink-400 text-3xl animate-float"
+              style={{
+                left: `${Math.random() * 100}%`,
+                animationDelay: `${Math.random() * 3}s`,
+                animationDuration: `${4 + Math.random() * 2}s`,
+              }}
+            >
+              💕
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Custom Styles */}
+      <style jsx>{`
+        @keyframes fade-in {
+          from {
+            opacity: 0;
+            transform: translateY(30px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        @keyframes float {
+          0% {
+            transform: translateY(100vh) rotate(0deg);
+            opacity: 0;
+          }
+          10% {
+            opacity: 1;
+          }
+          90% {
+            opacity: 1;
+          }
+          100% {
+            transform: translateY(-100px) rotate(360deg);
+            opacity: 0;
+          }
+        }
+
+        @keyframes pulse-gentle {
+          0%, 100% {
+            transform: scale(1);
+          }
+          50% {
+            transform: scale(1.05);
+          }
+        }
+
+        .animate-fade-in {
+          animation: fade-in 1s ease-out;
+        }
+
+        .animate-float {
+          animation: float linear infinite;
+        }
+
+        .animate-pulse-gentle {
+          animation: pulse-gentle 2s ease-in-out infinite;
+        }
+      `}</style>
+    </div>
+  )
+}
